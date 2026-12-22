@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Workout Plan · Day 1 · Day 2 · Day 3</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#667085;--acc:#3b6fd8;--ok:#2e9e5b;--red:#e0483e;--z2:#2e9e5b;--stab:#9b59b6;--line:#e4e7ec;--soft:rgba(127,127,127,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#121418;--card:#1c1f26;--ink:#eef0f4;--mut:#9aa3b2;--line:#2c313b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 110px}
+h1{font-size:21px;margin:4px 0 2px}
+h2.sec{font-size:17px;margin:18px 4px 2px}
+.ka{color:var(--mut);font-size:13px;font-weight:400}
+.sub{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:6px;margin:8px 0;overflow-x:auto}
+.tabs button{flex:1;min-width:74px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 6px;line-height:1.2}
+.tabs button small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.tabs button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}.tabs button.sel small{color:#dfe7fb}
+.tabs button.today::after{content:" •";color:var(--red)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center}
+.clock{font:700 28px ui-monospace,Menlo,monospace;flex:1}
+button{font-family:inherit;font-weight:600;font-size:15px;border:0;border-radius:10px;padding:10px 14px;color:#fff;cursor:pointer}
+.b-start{background:var(--ok)}.b-fin{background:var(--red)}.b-blue{background:var(--acc)}.b-ghost{background:var(--soft);color:var(--ink)}
+button:disabled{opacity:.4}
+.prog{height:6px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.ex{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.ex svg{width:120px;height:142px;background:var(--soft);border-radius:10px}
+.ex h3{margin:0;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.tag{background:var(--soft);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600}
+.tip{font-size:13px;margin:4px 0}
+.sets{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.set{width:40px;height:40px;border-radius:9px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700;padding:0}
+.set.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.ex.fin h3::after{content:" ✓";color:var(--ok)}
+.restbar{position:fixed;left:0;right:0;bottom:0;background:var(--acc);color:#fff;padding:12px 16px;display:none;align-items:center;gap:10px;z-index:9}
+.restbar.hold{background:var(--red)}
+.restbar b{font:700 26px ui-monospace,Menlo,monospace}
+.restbar button{background:rgba(255,255,255,.25);padding:8px 12px}
+.tm .ph{font-weight:800;font-size:20px;margin:2px 0}
+.tm .big{font:800 50px ui-monospace,Menlo,monospace;text-align:center;margin:2px 0}
+.tl{display:flex;gap:2px;height:44px;align-items:flex-end;margin:8px 0}
+.tl div{cursor:pointer;color:#fff;font:700 11px sans-serif;display:flex;align-items:center;justify-content:center;border-radius:4px;opacity:.55}
+.tl div.on{opacity:1;outline:3px solid var(--ink)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.opts button{background:var(--soft);color:var(--ink);padding:6px 11px}.opts button.sel{background:var(--acc);color:#fff}
+.no{font-size:13px;margin:4px 0}
+.day{display:none}.day.show{display:block}
+.sum{display:none}
+.warn{background:rgba(224,72,62,.07)}
+</style>
+</head>
+<body><div class="wrap">
+<h1>My Workout Plan <span class="ka">ჩემი ვარჯიშის გეგმა</span></h1>
+<div class="sub">3 gym days · strength, cardio, tendons, stability · back-, neck- and knee-safe · <span id="wk"></span></div>
+<div class="card" style="padding:8px 12px">
+ <table style="width:100%;border-collapse:collapse;font-size:13px">
+ <tr><th style="text-align:left">Day</th><th style="text-align:left">🦴 Tendons</th><th style="text-align:left">💪 Muscle</th><th style="text-align:left">❤️ Cardio</th></tr>
+ <tr><td><b>1</b> Mon</td><td>shoulders, grip, wrists</td><td>Upper A heavy</td><td><b style="color:var(--red)">VO2 4×4</b></td></tr>
+ <tr><td><b>2</b> Wed</td><td><b>HEAVY</b> knee + Achilles holds</td><td>Legs</td><td><b style="color:var(--z2)">Zone 2</b></td></tr>
+ <tr><td><b>3</b> Fri</td><td><b>HEAVY</b> knee + Achilles holds, grip</td><td>Upper B</td><td>— (core + carries)</td></tr>
+ <tr><td>Wknd</td><td colspan="2">optional</td><td><b style="color:var(--z2)">Long Zone 2</b></td></tr>
+ </table></div>
+<div class="tabs" id="tabs"></div>
+<div id="days"></div>
+
+<div class="card warn">
+ <h3 style="margin:0 0 4px">Rules for every day <span class="ka">წესები</span></h3>
+ <div class="no">🔙 <b>Lower back:</b> no deadlifts, squats, bent-over rows, sit-ups or Russian twists. Brace your belly lightly. Pick up weights with a straight back, close to the body.</div>
+ <div class="no">🦒 <b>Neck:</b> no heavy overhead press, no shrugs, never pull down behind the neck. Shoulders down on carries and hangs.</div>
+ <div class="no">🦵 <b>Knees:</b> no running, jumping, lunges or deep squats. Bike and uphill walking are fine. Pain max 3/10, gone by next morning.</div>
+ <div class="no">🦴 <b>Tendons (research):</b> heavy load builds tendons; light holds don't. Heavy holds 3 s on / 3 s off at ~90% effort, or heavy-slow reps 3 s / 3 s. 2–3 sessions per week; most gain in the first 8–12 weeks. Optional: 15 g gelatin + vitamin C 1 h before (small study, doubled collagen markers).</div>
+ <div class="no">🔥 <b>Heavy</b> = last 1–2 reps hard, form clean. Every 2 weeks add a little weight or a few seconds.</div>
+ <div class="no">😴 Finish hard intervals at least 3 h before bed. Bad recovery day → swap VO2 for easy Zone 2.</div>
+ <div class="no">🧖 Sauna after: short after hard days. Drink water.</div>
+ <div class="row" style="margin-top:8px"><button class="b-ghost" id="resetWeek">↺ Clear all ticks this week</button></div>
+</div>
+</div>
+
+<div class="restbar" id="rb"><span id="rl">Rest</span><b id="rt">0:00</b><span style="flex:1"></span><button id="rp">+30 s</button><button id="rs">Skip</button></div>
+
+<script>
+/* ---------- exercise library ---------- */
+const Q={h:[94,88],n:[84,96],hip:[44,96],lk:[46,128],lf:[22,128],rk:[46,128],rf:[22,128],le:[85,112],lh:[86,129],re:[85,112],rh:[86,129]};
+const ST=(o)=>Object.assign({h:[56,22],n:[56,34],hip:[56,78],lk:[52,105],lf:[50,131],rk:[60,105],rf:[62,131],le:[58,56],lh:[60,78],re:[58,56],rh:[60,78]},o||{});
+const SEAT=(o)=>Object.assign({h:[52,40],n:[52,52],hip:[52,96],lk:[76,96],lf:[78,124],rk:[76,96],rf:[78,124]},o||{});
+const SUP={h:[18,120],n:[30,124],hip:[62,126],lk:[80,104],lf:[92,128],rk:[80,104],rf:[92,128],le:[44,127],lh:[56,128],re:[44,127],rh:[56,128]};
+const L={
+ bike:{name:'Easy bike',ka:'ველოსიპედი',sets:1,reps:'5 min easy',rest:0,tip:'Easy pace, below 130 bpm. Just to get warm.',
+  A:{h:[60,30],n:[60,42],hip:[54,80],lk:[72,94],lf:[64,118],rk:[62,104],rf:[58,124],le:[72,58],lh:[86,62],re:[72,58],rh:[86,62]},
+  B:{h:[60,30],n:[60,42],hip:[54,80],lk:[66,104],lf:[60,124],rk:[72,94],rf:[66,116],le:[72,58],lh:[86,62],re:[72,58],rh:[86,62]},o:{bike:1}},
+ catcamel:{name:'Cat–camel (gentle)',ka:'კატა–აქლემი',sets:1,reps:'8 slow',rest:0,tip:'Hands and knees. Slowly round the back up, then let it dip a little. Small, easy, no force.',
+  A:Object.assign({},Q,{m:[64,82],h:[92,106]}),B:Object.assign({},Q,{m:[64,102],h:[96,84]})},
+ pullapart:{name:'Wall angel',ka:'კედლის ანგელოზი',sets:1,reps:'10 slow',rest:0,tip:'Back, head and arms against a wall. Slide the arms up from W to Y and back. No weight. Wakes up the upper back and shoulders.',
+  A:ST({h:[60,22],n:[60,34],hip:[60,78],lk:[55,105],lf:[53,131],rk:[65,105],rf:[67,131],le:[42,42],lh:[40,24],re:[78,42],rh:[80,24]}),
+  B:ST({h:[60,22],n:[60,34],hip:[60,78],lk:[55,105],lf:[53,131],rk:[65,105],rf:[67,131],le:[48,20],lh:[40,6],re:[72,20],rh:[80,6]})},
+ balance:{name:'One-leg balance',ka:'ცალ ფეხზე დგომა',sets:2,reps:'30 s each leg',hold:30,rest:10,tip:'Knee soft. Easy? Close your eyes. Trains balance and ankle stability (snowboard).',
+  A:ST({h:[60,22],n:[60,34],hip:[60,76],lk:[55,104],lf:[55,130],rk:[65,104],rf:[65,130],le:[52,55],lh:[50,76],re:[68,55],rh:[70,76]}),
+  B:ST({h:[58,22],n:[58,34],hip:[58,76],lk:[56,104],lf:[56,130],rk:[70,96],rf:[66,116],le:[42,42],lh:[28,46],re:[74,42],rh:[88,46]})},
+ hang:{name:'Dead hang',ka:'ძელზე კიდება',sets:3,reps:'hold max (goal 60 s+)',hold:40,rest:60,tip:'Shoulders slightly pulled down. Feet on a box at first if needed. Arm tingling or neck pain → stop.',
+  A:{h:[60,44],n:[60,56],hip:[60,96],lk:[58,114],lf:[58,130],rk:[62,114],rf:[62,130],le:[52,32],lh:[50,12],re:[68,32],rh:[70,12]},
+  B:{h:[60,48],n:[60,60],hip:[60,100],lk:[58,118],lf:[58,136],rk:[62,118],rf:[62,136],le:[52,34],lh:[50,12],re:[68,34],rh:[70,12]},o:{pullbar:1}},
+ extrot:{name:'Cable shoulder rotation (light)',ka:'მხრის როტაცია კაბელით',sets:3,reps:'12 each arm · slow',rest:45,tip:'Cable at elbow height, stand side-on. Elbow glued to your side, bent 90°. Rotate the hand OUT, 3 s back. Very light. No cable? Lie on your side with a 2 kg dumbbell and do the same. Protects the rotator cuff tendons.',
+  A:ST({h:[60,22],n:[60,34],hip:[60,78],lk:[54,105],lf:[52,131],rk:[66,105],rf:[68,131],le:[52,56],lh:[50,78],re:[70,58],rh:[62,64]}),
+  B:ST({h:[60,22],n:[60,34],hip:[60,78],lk:[54,105],lf:[52,131],rk:[66,105],rf:[68,131],le:[52,56],lh:[50,78],re:[70,58],rh:[92,60]}),o:{cable:[8,62]}},
+ chestpress:{name:'Machine chest press',ka:'მკერდის პრესი',sets:4,reps:'6–8 heavy',rest:150,tip:'Back flat on the pad. Push out, 2 s back. Warm-up set first.',
+  A:SEAT({le:[40,72],lh:[64,66],re:[40,72],rh:[64,66]}),B:SEAT({le:[72,62],lh:[94,62],re:[72,62],rh:[94,62]}),o:{seat:1,back:1,handle:1}},
+ pulldown:{name:'Lat pulldown to chest',ka:'ზედა ბლოკი',sets:4,reps:'6–8 heavy',rest:150,tip:'Chin tucked. Bar to the top of the chest, elbows down. Never behind the neck.',
+  A:SEAT({h:[52,46],n:[52,58],hip:[52,100],lk:[76,100],lf:[78,126],rk:[76,100],rf:[78,126],le:[60,36],lh:[62,16],re:[60,36],rh:[62,16]}),
+  B:SEAT({h:[52,46],n:[52,58],hip:[52,100],lk:[76,100],lf:[78,126],rk:[76,100],rf:[78,126],le:[44,80],lh:[62,62],re:[44,80],rh:[62,62]}),o:{seat:1,cable:[62,4],bar:1}},
+ cablerow:{name:'Seated cable row',ka:'ქვედა ბლოკი',sets:3,reps:'10–12',rest:90,tip:'Sit tall, knees soft. Do NOT rock back and forth — only the arms move.',
+  A:{h:[42,58],n:[44,70],hip:[42,112],lk:[66,102],lf:[92,116],rk:[66,102],rf:[92,116],le:[66,80],lh:[88,84],re:[66,80],rh:[88,84]},
+  B:{h:[42,58],n:[44,70],hip:[42,112],lk:[66,102],lf:[92,116],rk:[66,102],rf:[92,116],le:[28,86],lh:[56,88],re:[28,86],rh:[56,88]},o:{cable:[118,86],floor:1}},
+ supportrow:{name:'Chest-supported row machine',ka:'ნიჩბოსნობა საყრდენით',sets:3,reps:'8–10',rest:120,tip:'Chest stays on the pad — protects the lower back. Elbows back, squeeze shoulder blades.',
+  A:{h:[84,50],n:[74,58],hip:[46,98],lk:[66,104],lf:[64,128],rk:[66,104],rf:[64,128],le:[84,78],lh:[94,92],re:[84,78],rh:[94,92]},
+  B:{h:[84,50],n:[74,58],hip:[46,98],lk:[66,104],lf:[64,128],rk:[66,104],rf:[64,128],le:[56,76],lh:[76,82],re:[56,76],rh:[76,82]},o:{seat:1,pad:[[66,52],[88,78]],handle:1}},
+ facepull:{name:'Face pull',ka:'სახისკენ წევა',sets:3,reps:'15 light',rest:60,tip:'Rope at face height. Pull to your eyes, elbows high and wide. Healthy shoulders.',
+  A:ST({h:[50,22],n:[50,34],hip:[50,78],lk:[46,105],lf:[44,131],rk:[54,105],rf:[56,131],le:[74,36],lh:[96,34],re:[74,36],rh:[96,34]}),
+  B:ST({h:[50,22],n:[50,34],hip:[50,78],lk:[46,105],lf:[44,131],rk:[54,105],rf:[56,131],le:[40,28],lh:[64,22],re:[40,28],rh:[64,22]}),o:{cable:[118,30]}},
+ curl:{name:'Biceps curl',ka:'ბიცეფსი',sets:2,reps:'10–12',rest:60,tip:'Elbows at your sides. No swinging, no leaning back.',
+  A:ST(),B:ST({lh:[72,44],rh:[72,44]}),o:{db:1}},
+ pushdown:{name:'Triceps pushdown',ka:'ტრიცეფსი',sets:2,reps:'12',rest:60,tip:'Elbows locked at your sides. Push down to straight arms, slow up.',
+  A:ST({h:[52,22],n:[52,34],hip:[52,78],lk:[48,105],lf:[46,131],rk:[56,105],rf:[58,131],le:[56,58],lh:[72,46],re:[56,58],rh:[72,46]}),
+  B:ST({h:[52,22],n:[52,34],hip:[52,78],lk:[48,105],lf:[46,131],rk:[56,105],rf:[58,131],le:[56,58],lh:[64,80],re:[56,58],rh:[64,80]}),o:{cable:[78,2]}},
+ incline:{name:'Incline dumbbell press',ka:'დახრილი სკამი',sets:4,reps:'6–10',rest:120,tip:'Low incline (~30°). Sit first, dumbbells on thighs, then lie back — never lift them from the floor with a round back.',
+  A:{h:[34,52],n:[42,62],hip:[62,100],lk:[84,100],lf:[86,128],rk:[84,100],rf:[86,128],le:[38,84],lh:[52,72],re:[38,84],rh:[52,72]},
+  B:{h:[34,52],n:[42,62],hip:[62,100],lk:[84,100],lf:[86,128],rk:[84,100],rf:[86,128],le:[54,48],lh:[64,34],re:[54,48],rh:[64,34]},o:{incline:1,db:1}},
+ closepull:{name:'Close-grip pulldown',ka:'ვიწრო ზედა ბლოკი',sets:4,reps:'8–10',rest:120,tip:'Narrow handle, chin tucked, pull to the upper chest. Lean back only a little.',
+  A:SEAT({h:[52,46],n:[52,58],hip:[52,100],lk:[76,100],lf:[78,126],rk:[76,100],rf:[78,126],le:[58,38],lh:[60,16],re:[58,38],rh:[60,16]}),
+  B:SEAT({h:[52,46],n:[52,58],hip:[52,100],lk:[76,100],lf:[78,126],rk:[76,100],rf:[78,126],le:[46,82],lh:[60,64],re:[46,82],rh:[60,64]}),o:{seat:1,cable:[60,4],handle:1}},
+ pushup:{name:'Push-ups',ka:'აზიდვები',sets:3,reps:'max − 2',rest:90,tip:'Body straight like a board, belly tight — don\'t let the hips sag. Too hard? Hands on a bench.',
+  A:{h:[96,86],n:[86,92],hip:[52,109],lk:[34,118],lf:[16,128],rk:[34,118],rf:[16,128],le:[86,110],lh:[86,128],re:[86,110],rh:[86,128]},
+  B:{h:[97,112],n:[86,116],hip:[52,122],lk:[34,125],lf:[16,128],rk:[34,125],rf:[16,128],le:[72,112],lh:[86,128],re:[72,112],rh:[86,128]}},
+ lateral:{name:'Lateral raise (light)',ka:'მხრის გვერდზე აწევა',sets:3,reps:'12–15',rest:60,tip:'Light dumbbells. Raise only to shoulder height, never higher. No shrugging.',
+  A:ST({h:[60,22],n:[60,34],hip:[60,78],lk:[55,105],lf:[53,131],rk:[65,105],rf:[67,131],le:[52,56],lh:[48,76],re:[68,56],rh:[72,76]}),
+  B:ST({h:[60,22],n:[60,34],hip:[60,78],lk:[55,105],lf:[53,131],rk:[65,105],rf:[67,131],le:[42,40],lh:[26,40],re:[78,40],rh:[94,40]}),o:{db:1,db2:1}},
+ hammer:{name:'Hammer curl',ka:'ჩაქუჩის ბიცეფსი',sets:2,reps:'10–12',rest:60,tip:'Thumbs up. Elbows at your sides, no swinging.',
+  A:ST(),B:ST({lh:[72,44],rh:[72,44]}),o:{db:1}},
+ legpress:{name:'Heavy-slow leg press (to 90°)',ka:'ფეხის პრესი',sets:4,reps:'8 · 3 s down, 3 s up · heavy',rest:120,tip:'Feet high on the platform. Lower only until knees are at 90° — not deeper. 3 s down. Lower back stays on the pad.',
+  A:{h:[28,64],n:[34,74],hip:[52,112],lk:[76,100],lf:[100,86],rk:[76,100],rf:[100,86],le:[44,98],lh:[54,108],re:[44,98],rh:[54,108]},
+  B:{h:[28,64],n:[34,74],hip:[52,112],lk:[64,84],lf:[90,96],rk:[64,84],rf:[90,96],le:[44,98],lh:[54,108],re:[44,98],rh:[54,108]},o:{lpseat:1,sled:1}},
+ wallsit:{name:'Wall sit (warm-up)',ka:'კედელთან ჯდომა',sets:1,reps:'hold 30 s',hold:30,rest:0,tip:'Back flat on the wall, slide down only to ~60° — not a full chair. Close to your snowboard stance.',
+  A:{h:[40,22],n:[40,34],hip:[40,78],lk:[42,105],lf:[44,131],rk:[42,105],rf:[44,131],le:[44,56],lh:[46,76],re:[44,56],rh:[46,76]},
+  B:{h:[40,40],n:[40,52],hip:[42,94],lk:[66,106],lf:[66,131],rk:[66,106],rf:[66,131],le:[46,72],lh:[60,94],re:[46,72],rh:[60,94]},o:{wall:1}},
+ bridge:{holdTxt:'HOLD 2 s',name:'Glute bridge',ka:'ხიდი',sets:3,reps:'12, hold 2 s',rest:60,tip:'Squeeze the bum and lift the hips. Don\'t arch the lower back. Add a weight on the hips later.',
+  A:SUP,B:Object.assign({},SUP,{hip:[62,104],lk:[82,98],rk:[82,98]}),o:{mat:1}},
+ legcurl:{name:'Seated leg curl',ka:'ფეხის მოხრა',sets:3,reps:'10–12',rest:90,tip:'Pad above the heels. Pull heels down and back, 3 s return. Back against the pad.',
+  A:SEAT({le:[54,74],lh:[62,94],re:[54,74],rh:[62,94],lk:[78,96],lf:[104,98],rk:[78,96],rf:[104,98]}),
+  B:SEAT({le:[54,74],lh:[62,94],re:[54,74],rh:[62,94],lk:[78,96],lf:[72,122],rk:[78,96],rf:[72,122]}),o:{seat:1,back:1,roller:1}},
+ abduct:{name:'Hip abduction machine',ka:'თეძოს გაშლა',sets:3,reps:'15',rest:60,tip:'Sit tall, push knees OUT against the pads, slow back. Strong hips protect the knees.',
+  A:{h:[60,26],n:[60,38],hip:[60,84],lk:[54,98],lf:[54,126],rk:[66,98],rf:[66,126],le:[48,62],lh:[44,84],re:[72,62],rh:[76,84]},
+  B:{h:[60,26],n:[60,38],hip:[60,84],lk:[38,96],lf:[42,126],rk:[82,96],rf:[78,126],le:[48,62],lh:[44,84],re:[72,62],rh:[76,84]},o:{kneepads:1}},
+ tke:{holdTxt:'HOLD 2 s',name:'Straight leg raise',ka:'სწორი ფეხის აწევა',sets:1,reps:'10 each leg, hold 2 s',rest:0,tip:'Lie on your back, one knee bent. Tighten the thigh of the straight leg hard, lift it to the height of the other knee, hold 2 s, lower slowly. Very knee-friendly — works the tendon above the kneecap.',
+  A:Object.assign({},SUP,{rk:[84,126],rf:[106,128]}),B:Object.assign({},SUP,{rk:[80,112],rf:[98,98]}),o:{mat:1}},
+ calf:{name:'Heavy-slow calf raise',ka:'ტერფზე აწევა',sets:4,reps:'8 · 3 s up, 3 s down · heavy',rest:60,tip:'Balls of feet on a step, hold a heavy dumbbell (or Smith machine). Slow up, slow down below the step. Achilles + ankles for edging.',
+  A:ST({h:[60,26],n:[60,38],hip:[60,82],lk:[60,108],lf:[60,128],rk:[60,108],rf:[60,128],le:[66,60],lh:[78,72],re:[66,60],rh:[78,72]}),
+  B:ST({h:[60,16],n:[60,28],hip:[60,72],lk:[60,98],lf:[64,118],rk:[60,98],rf:[64,118],le:[66,50],lh:[78,62],re:[66,50],rh:[78,62]}),o:{step:1}},
+ birddog:{holdTxt:'HOLD 5 s',name:'Bird dog',ka:'ჩიტი–ძაღლი',sets:3,reps:'6 each side, hold 5 s',rest:30,tip:'Back flat like a table. Opposite arm and leg out. Slow.',
+  A:Object.assign({},Q),B:Object.assign({},Q,{re:[100,92],rh:[116,90],lk:[26,96],lf:[4,96]})},
+ sideplank:{name:'Side plank',ka:'გვერდითი პლანკა',sets:3,reps:'20–30 s each side',hold:25,rest:30,tip:'Elbow under shoulder, body in a straight line. Too hard? From the knees.',
+  A:{h:[20,104],n:[28,112],hip:[66,126],lk:[86,127],lf:[106,128],rk:[86,127],rf:[106,128],le:[26,128],lh:[40,128],re:[42,116],rh:[58,122]},
+  B:{h:[20,100],n:[28,110],hip:[66,118],lk:[86,123],lf:[106,128],rk:[86,123],rf:[106,128],le:[26,128],lh:[40,128],re:[42,112],rh:[58,116]},o:{mat:1}},
+ deadbug:{name:'Dead bug',ka:'მკვდარი ხოჭო',sets:3,reps:'6 each side',rest:30,tip:'Lower back pressed to the floor. Slowly stretch one leg and the opposite arm away.',
+  A:{h:[18,118],n:[30,122],hip:[62,124],lk:[64,98],lf:[84,98],rk:[64,98],rf:[84,98],le:[32,104],lh:[34,86],re:[32,104],rh:[34,86]},
+  B:{h:[18,118],n:[30,122],hip:[62,124],lk:[64,98],lf:[84,98],rk:[86,114],rf:[108,120],le:[32,104],lh:[34,86],re:[18,106],rh:[4,100]},o:{mat:1}},
+ mcgill:{holdTxt:'HOLD 8 s',name:'McGill curl-up',ka:'მაკგილის აწევა',sets:3,reps:'5 × hold 8 s',rest:30,tip:'One knee bent, hands under the lower back. Lift only head and shoulders a little, chin tucked.',
+  A:Object.assign({},SUP,{rk:[84,126],rf:[106,128]}),B:Object.assign({},SUP,{h:[22,110],n:[32,117],rk:[84,126],rf:[106,128]}),o:{mat:1}},
+ farmer:{name:'Farmer carry',ka:'ფერმერის ტარება',sets:3,reps:'30–40 m (~40 s)',rest:90,tip:'Heavy dumbbell in each hand. Walk tall, belly tight, shoulders DOWN (never shrug). Take weights from the rack. Start 2 × 20–24 kg. Goal: your body weight for 1 min.',
+  A:{h:[60,22],n:[60,34],hip:[60,76],lk:[54,103],lf:[47,130],rk:[66,103],rf:[72,130],le:[60,55],lh:[60,76],re:[62,55],rh:[62,78]},
+  B:{h:[62,22],n:[62,34],hip:[62,76],lk:[69,103],lf:[76,130],rk:[57,103],rf:[50,130],le:[62,55],lh:[62,76],re:[64,55],rh:[64,78]},o:{db:1,db2:1,period:1600}},
+ suitcase:{name:'Suitcase carry',ka:'ჩემოდნის ტარება',sets:3,reps:'30 m each hand',rest:60,tip:'ONE dumbbell in one hand. Walk tall, don\'t lean to the side. Switch hands.',
+  A:{h:[60,22],n:[60,34],hip:[60,76],lk:[54,103],lf:[47,130],rk:[66,103],rf:[72,130],le:[60,55],lh:[60,74],re:[62,55],rh:[62,78]},
+  B:{h:[62,22],n:[62,34],hip:[62,76],lk:[69,103],lf:[76,130],rk:[57,103],rf:[50,130],le:[62,55],lh:[62,74],re:[64,55],rh:[64,78]},o:{db:1,period:1600}},
+ pallof:{holdTxt:'HOLD 2 s',name:'Pallof press',ka:'პალოფის პრესი',sets:2,reps:'10 each side',rest:45,tip:'Cable at chest height, stand side-on. Push hands straight forward, hold 2 s. Don\'t let it twist you.',
+  A:ST({h:[56,22],n:[56,34],hip:[56,76],lk:[52,104],lf:[50,130],rk:[60,104],rf:[62,130],le:[62,54],lh:[74,58],re:[62,54],rh:[74,58]}),
+  B:ST({h:[56,22],n:[56,34],hip:[56,76],lk:[52,104],lf:[50,130],rk:[60,104],rf:[62,130],le:[74,46],lh:[96,50],re:[74,46],rh:[96,50]}),o:{sidecable:1}},
+ wrist:{name:'Wrist lift (heavy-slow)',ka:'მაჯის აწევა',sets:3,reps:'8–10 · 3 s up, 3 s down',rest:45,tip:'Forearm on the thigh, palm DOWN. Heavy enough that 10 is hard (start 4–6 kg). Lift the hand, lower slowly. Wrists, grip, elbow tendons.',
+  A:{h:[46,40],n:[46,52],hip:[46,96],lk:[72,96],lf:[74,124],rk:[72,96],rf:[74,124],le:[56,80],lh:[90,90],re:[56,80],rh:[90,90]},
+  B:{h:[46,40],n:[46,52],hip:[46,96],lk:[72,96],lf:[74,124],rk:[72,96],rf:[74,124],le:[56,80],lh:[90,70],re:[56,80],rh:[90,70]},o:{seat:1,db:1}},
+ isolp:{name:'HEAVY hold · leg press (knee tendon)',ka:'მძიმე დაჭერა · ფეხის პრესი',sets:5,reps:'4 × (3 s PUSH + 3 s relax)',pulse:[4,3,3],rest:60,tip:'BEST: set the safety stops so the sled rests at a light knee bend (~60°). Load more than you can move. Push into it HARD for 3 s (~90% effort, build up smoothly, no jerk) — it does not move. Relax 3 s. ×4 = 1 set. NO safety stops? Never unlock a weight you can\'t move! Use your 6–8 rep weight, lower to ~60° and hold it there 3 s. Weeks 1–3: ~60–70% effort. Pain max 3/10.',
+  A:{h:[28,64],n:[34,74],hip:[52,112],lk:[66,86],lf:[92,94],rk:[66,86],rf:[92,94],le:[44,98],lh:[54,108],re:[44,98],rh:[54,108]},
+  B:{h:[28,64],n:[34,74],hip:[52,112],lk:[68,88],lf:[96,92],rk:[68,88],rf:[96,92],le:[44,98],lh:[54,108],re:[44,98],rh:[54,108]},o:{lpseat:1,sled:1}},
+ isocalf:{name:'HEAVY hold · calf (Achilles)',ka:'მძიმე დაჭერა · წვივი',sets:5,reps:'4 × (3 s PUSH + 3 s relax)',pulse:[4,3,3],rest:60,tip:'Smith machine or calf machine, HEAVY. Rise half-way onto the toes and push HARD for 3 s, relax 3 s, 4 times. Alternate with the leg-press hold — one rests while you do the other.',
+  A:ST({h:[60,26],n:[60,38],hip:[60,82],lk:[60,108],lf:[60,128],rk:[60,108],rf:[60,128],le:[48,40],lh:[44,30],re:[72,40],rh:[76,30]}),
+  B:ST({h:[60,20],n:[60,32],hip:[60,76],lk:[60,102],lf:[62,122],rk:[60,102],rf:[62,122],le:[48,34],lh:[44,24],re:[72,34],rh:[76,24]}),o:{step:1,bar:1}}
+};
+
+/* ---------- the 3 days ---------- */
+const DAYS=[
+ {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · Upper A (muscle) + VO2 max + Farmer carry',time:'~85 min',sec:[
+  {t:'🔥 Warm-up',ka:'გახურება',x:['bike','catcamel','pullapart','balance']},
+  {t:'🦴 Tendons · shoulders, grip, wrists',ka:'მყესები',note:'TENDON SCIENCE: tendons grow from HEAVY load, not light. Two proven ways: (1) heavy-slow reps — 3 s up, 3 s down; (2) heavy holds — 3 s hard push at ~90% effort, 3 s relax. Light holds only warm you up.',x:['hang','extrot','wrist']},
+  {t:'💪 Muscle · Upper A (heavy)',ka:'ზედა სხეული A',note:'Tendon bonus: on the LAST set of each lift go 3 s down, 3 s up.',x:['chestpress','pulldown','cablerow','facepull','curl','pushdown']},
+  {t:'❤️ VO2 max 4×4 bike',ka:'ინტერვალები',timer:'vo2'},
+  {t:'🏋️ Carry',ka:'ტარება',x:['farmer']}]},
+ {id:'wed',dow:3,name:'Day 2',ka:'Wed · ოთხშაბათი',title:'Day 2 · Legs (muscle) + Core + Zone 2',time:'~95 min',sec:[
+  {t:'🔥 Warm-up',ka:'გახურება',x:['bike','catcamel','tke','wallsit']},
+  {t:'🦴 Tendons · knees, Achilles (HEAVY holds)',ka:'მყესები',note:'TENDON SCIENCE: tendons grow from HEAVY load, not light. Two proven ways: (1) heavy-slow reps — 3 s up, 3 s down; (2) heavy holds — 3 s hard push at ~90% effort, 3 s relax. Light holds only warm you up. Alternate the two exercises: one rests while you do the other. 2 min between sets of the same exercise.',x:['isolp','isocalf']},
+  {t:'💪 Muscle · Legs (knee & back safe)',ka:'ფეხები',note:'Tendon bonus: leg press and calf raise are heavy-slow (3 s / 3 s).',x:['legpress','calf','bridge','legcurl','abduct']},
+  {t:'🧱 Core (McGill)',ka:'კორი',x:['birddog','sideplank','deadbug','mcgill']},
+  {t:'💚 Zone 2 bike',ka:'ზონა 2',timer:'z2',min:45}]},
+ {id:'fri',dow:5,name:'Day 3',ka:'Fri · პარასკევი',title:'Day 3 · Upper B (muscle) + Core + Stability · no cardio',time:'~80 min',sec:[
+  {t:'🔥 Warm-up',ka:'გახურება',x:['bike','catcamel','pullapart']},
+  {t:'🦴 Tendons · knees, Achilles, grip (HEAVY holds)',ka:'მყესები',note:'TENDON SCIENCE: tendons grow from HEAVY load, not light. Two proven ways: (1) heavy-slow reps — 3 s up, 3 s down; (2) heavy holds — 3 s hard push at ~90% effort, 3 s relax. Light holds only warm you up. Second knee + Achilles session of the week — research: 2–3 per week works best.',x:['isolp','isocalf','hang']},
+  {t:'💪 Muscle · Upper B',ka:'ზედა სხეული B',note:'Tendon bonus: on the LAST set of each lift go 3 s down, 3 s up.',x:['incline','closepull','supportrow','pushup','lateral','hammer']},
+  {t:'🧱 Core + stability',ka:'სტაბილურობა',x:['sideplank','pallof','suitcase']}]},
+ {id:'wkd',dow:6,name:'Weekend',ka:'Sat/Sun · optional',title:'Long Zone 2 (optional but important)',time:'60–90 min',sec:[
+  {t:'💚 Long Zone 2',ka:'გრძელი ზონა 2',timer:'z2',min:60,note:'Bike or uphill walk (incline treadmill or hills). A snowboard day is a bonus — then skip this.'}]}
+];
+
+/* ---------- storage ---------- */
+function wkKey(){const d=new Date();const k=(d.getDay()+6)%7;const m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-k);return m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')+'-'+String(m.getDate()).padStart(2,'0');}
+const WK=wkKey();document.getElementById('wk').textContent='week of '+WK;
+const KEY='mwp-'+WK;
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+DAYS.forEach(d=>{S[d.id]=S[d.id]||{start:null,end:null,done:{}};});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- stick figures ---------- */
+const NS='http://www.w3.org/2000/svg';
+function mk(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+const figs=[];
+function buildFig(svg,e){const o=e.o||{};
+ mk(svg,'line',{x1:4,y1:131,x2:124,y2:131,stroke:'var(--mut)','stroke-width':1.5});
+ const G='var(--mut)';
+ if(o.seat){mk(svg,'rect',{x:36,y:98,width:34,height:6,rx:2,fill:G});mk(svg,'line',{x1:52,y1:104,x2:52,y2:131,stroke:G,'stroke-width':3});}
+ if(o.back)mk(svg,'rect',{x:38,y:44,width:6,height:56,rx:2,fill:G});
+ if(o.pad)mk(svg,'line',{x1:o.pad[0][0]+4,y1:o.pad[0][1]+4,x2:o.pad[1][0]+4,y2:o.pad[1][1]+4,stroke:G,'stroke-width':6,'stroke-linecap':'round'});
+ if(o.incline){mk(svg,'line',{x1:26,y1:56,x2:60,y2:106,stroke:G,'stroke-width':6,'stroke-linecap':'round'});mk(svg,'line',{x1:60,y1:106,x2:60,y2:131,stroke:G,'stroke-width':3});}
+ if(o.lpseat){mk(svg,'line',{x1:20,y1:58,x2:46,y2:118,stroke:G,'stroke-width':6,'stroke-linecap':'round'});mk(svg,'line',{x1:46,y1:118,x2:66,y2:118,stroke:G,'stroke-width':6,'stroke-linecap':'round'});}
+ if(o.mat)mk(svg,'rect',{x:6,y:128,width:110,height:4,rx:2,fill:'var(--acc)',opacity:.5});
+ if(o.floor)mk(svg,'rect',{x:24,y:112,width:36,height:6,rx:2,fill:G});
+ if(o.bike){mk(svg,'circle',{cx:64,cy:110,r:16,fill:'none',stroke:G,'stroke-width':2});mk(svg,'line',{x1:48,y1:84,x2:64,y2:110,stroke:G,'stroke-width':3});mk(svg,'line',{x1:86,y1:62,x2:80,y2:110,stroke:G,'stroke-width':3});mk(svg,'rect',{x:42,y:80,width:16,height:5,rx:2,fill:G});}
+ if(o.pullbar){mk(svg,'line',{x1:20,y1:12,x2:100,y2:12,stroke:G,'stroke-width':4,'stroke-linecap':'round'});mk(svg,'rect',{x:44,y:118,width:32,height:13,rx:2,fill:G,opacity:.5});}
+ if(o.wall)mk(svg,'rect',{x:24,y:6,width:8,height:125,fill:G,rx:2});
+ if(o.step)mk(svg,'rect',{x:46,y:120,width:30,height:11,rx:2,fill:G});
+ if(o.kneepads)mk(svg,'rect',{x:40,y:84,width:40,height:6,rx:2,fill:G});
+ if(o.sidecable){const t=mk(svg,'text',{x:60,y:12,'text-anchor':'middle','font-size':10,fill:'var(--stab)'});t.textContent='cable at your side';mk(svg,'circle',{cx:70,cy:58,r:4,fill:'none',stroke:'var(--stab)','stroke-width':1.5});}
+ const anchor=o.cable||(o.sidecable?[70,58]:null)||o.kneeband;
+ if(o.cable||o.kneeband)mk(svg,'circle',{cx:anchor[0],cy:anchor[1],r:3.5,fill:'var(--acc)'});
+ const cab=anchor?mk(svg,'line',{stroke:o.kneeband?'var(--red)':'var(--acc)','stroke-width':o.kneeband?2.5:1.6,'stroke-dasharray':o.kneeband?'':'3 2'}):null;
+ const segs=[['n','m'],['m','hip'],['hip','lk'],['lk','lf'],['hip','rk'],['rk','rf'],['n','le'],['le','lh'],['n','re'],['re','rh']];
+ const Ls=segs.map(()=>mk(svg,'line',{stroke:'var(--ink)','stroke-width':4.5,'stroke-linecap':'round'}));
+ const head=mk(svg,'circle',{r:8,fill:'var(--ink)'});
+ const bar=o.bar?mk(svg,'line',{stroke:'var(--acc)','stroke-width':4,'stroke-linecap':'round'}):null;
+ const band=o.band?mk(svg,'line',{stroke:'var(--red)','stroke-width':3,'stroke-linecap':'round'}):null;
+ const db2=o.db2?mk(svg,'rect',{width:14,height:7,rx:2,fill:'var(--acc)',opacity:.7}):null;
+ const db=o.db?mk(svg,'rect',{width:14,height:7,rx:2,fill:'var(--acc)'}):null;
+ const hd=o.handle?mk(svg,'circle',{r:4,fill:'none',stroke:'var(--acc)','stroke-width':2.5}):null;
+ const sled=o.sled?mk(svg,'line',{stroke:G,'stroke-width':5,'stroke-linecap':'round'}):null;
+ const rol=o.roller?mk(svg,'circle',{r:5,fill:G}):null;
+ const kp=o.kneepads?[mk(svg,'circle',{r:5,fill:'var(--acc)'}),mk(svg,'circle',{r:5,fill:'var(--acc)'})]:null;
+ const lab=mk(svg,'text',{x:64,y:142,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'var(--mut)'});
+ const HT=e.pulse?'PUSH HARD 3 s':e.hold?('HOLD '+e.hold+' s'):e.holdTxt||null;
+ let bg=null,bt=null;if(HT){bg=mk(svg,'rect',{x:8,y:2,width:112,height:18,rx:5,fill:'var(--red)',opacity:0});bt=mk(svg,'text',{x:64,y:15,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#fff',opacity:0});bt.textContent='⏸ '+HT;}
+ const P=HT?5200:(o.period||2800);
+ figs.push({svg,P,st:!!HT,f:(k,on)=>{if(bg){bg.setAttribute('opacity',on?.92:0);bt.setAttribute('opacity',on?1:0);}const p={};for(const j in e.A){const b=e.B[j]||e.A[j];p[j]=[e.A[j][0]+(b[0]-e.A[j][0])*k,e.A[j][1]+(b[1]-e.A[j][1])*k];}
+  if(!p.m)p.m=[(p.n[0]+p.hip[0])/2,(p.n[1]+p.hip[1])/2];
+  segs.forEach(([a,b],i)=>{Ls[i].setAttribute('x1',p[a][0]);Ls[i].setAttribute('y1',p[a][1]);Ls[i].setAttribute('x2',p[b][0]);Ls[i].setAttribute('y2',p[b][1]);});
+  head.setAttribute('cx',p.h[0]);head.setAttribute('cy',p.h[1]);const h=p.rh;
+  if(cab){const t=o.kneeband?p.lk:h;cab.setAttribute('x1',anchor[0]);cab.setAttribute('y1',anchor[1]);cab.setAttribute('x2',t[0]);cab.setAttribute('y2',t[1]);}
+  if(bar){bar.setAttribute('x1',h[0]-14);bar.setAttribute('y1',h[1]);bar.setAttribute('x2',h[0]+14);bar.setAttribute('y2',h[1]);}
+  if(band){band.setAttribute('x1',p.lh[0]);band.setAttribute('y1',p.lh[1]);band.setAttribute('x2',p.rh[0]);band.setAttribute('y2',p.rh[1]);}
+  if(db){db.setAttribute('x',h[0]-7);db.setAttribute('y',h[1]-3.5);}
+  if(db2){db2.setAttribute('x',p.lh[0]-9);db2.setAttribute('y',p.lh[1]-1);}
+  if(hd){hd.setAttribute('cx',h[0]);hd.setAttribute('cy',h[1]);}
+  if(sled){sled.setAttribute('x1',p.rf[0]+5);sled.setAttribute('y1',p.rf[1]-14);sled.setAttribute('x2',p.rf[0]+5);sled.setAttribute('y2',p.rf[1]+14);}
+  if(rol){rol.setAttribute('cx',p.rf[0]);rol.setAttribute('cy',p.rf[1]-6);}
+  if(kp){kp[0].setAttribute('cx',p.lk[0]-5);kp[0].setAttribute('cy',p.lk[1]);kp[1].setAttribute('cx',p.rk[0]+5);kp[1].setAttribute('cy',p.rk[1]);}
+  lab.textContent=on?'STATIC':(k<.5?'START':'END');}});}
+
+let ac=null;function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+const COL={warm:'#9aa3b2',hard:'#e0483e',easy:'#2e9e5b',z2:'#2e9e5b',cool:'#9aa3b2'};
+const TXT={warm:['Warm-up','Easy pedalling · below 130 bpm'],hard:['HARD','165+ bpm · only 2–3 words'],easy:['Easy','Slow pedalling · breathe'],z2:['ZONE 2','140–145 bpm · you can talk, but don\'t want to'],cool:['Cool-down','Very easy · let HR drop']};
+let activeT=null;
+/* ---------- render ---------- */
+const tabs=document.getElementById('tabs'),daysEl=document.getElementById('days');
+const todayDow=new Date().getDay();
+function fmt(s){s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');}
+let cur=null;const UI={};
+DAYS.forEach(d=>{
+ const b=document.createElement('button');b.innerHTML=d.name+'<small>'+d.ka+'</small>';b.onclick=()=>show(d.id);
+ if(d.dow===todayDow||(d.id==='wkd'&&todayDow===0))b.classList.add('today');tabs.appendChild(b);
+ const el=document.createElement('div');el.className='day';el.id='day-'+d.id;
+ el.innerHTML=`<div class="top"><div class="row"><div style="flex:1"><b>${d.title}</b><div class="sub">${d.time}</div></div></div>
+  <div class="row" style="margin-top:4px"><div class="clock">00:00</div><button class="b-start">▶ Start</button><button class="b-fin" disabled>■ Finish</button></div><div class="prog"><i></i></div></div>
+  <div class="secs"></div><div class="card sum"></div>`;
+ daysEl.appendChild(el);
+ const secs=el.querySelector('.secs');const ex=[];
+ d.sec.forEach((s,si)=>{const h=document.createElement('h2');h.className='sec';h.innerHTML=s.t+' <span class="ka">'+s.ka+'</span>';secs.appendChild(h);
+  if(s.timer){secs.appendChild(buildTimer(d,s,si));return;}
+  if(s.note){const nn=document.createElement('div');nn.className='card no';nn.style.background='rgba(155,89,182,.08)';nn.textContent='🐢 '+s.note;secs.appendChild(nn);}
+  s.x.forEach((key,xi)=>{const e=L[key];const id=si+'-'+key;ex.push({id,e});
+   const c=document.createElement('div');c.className='card ex';c.id=d.id+'-'+id;
+   c.innerHTML=`<svg viewBox="0 0 128 146"></svg><div><h3>${e.name}</h3><div class="sub">${e.ka}</div>
+    <div class="meta"><span class="tag">${e.sets} × ${e.reps}</span>${e.rest?`<span class="tag">rest ${e.rest>=120?(e.rest/60)+' min':e.rest+' s'}</span>`:''}</div>
+    <div class="tip">${e.tip}</div><div class="sets"></div></div>`;
+   secs.appendChild(c);buildFig(c.querySelector('svg'),e);
+   const box=c.querySelector('.sets');
+   for(let n=0;n<e.sets;n++){const sb=document.createElement('button');sb.className='set';sb.textContent=n+1;const k=id+'#'+n;
+    if(S[d.id].done[k])sb.classList.add('done');
+    sb.onclick=()=>{if(!S[d.id].start||S[d.id].end)startDay(d.id);S[d.id].done[k]=!S[d.id].done[k];sb.classList.toggle('done',!!S[d.id].done[k]);save();upd(d.id);
+     if(S[d.id].done[k]){if(e.pulse)pulse(e.pulse,e.rest);else if(e.hold)hold(e.hold,e.rest);else if(e.rest)rest(e.rest);}};
+    box.appendChild(sb);}});});
+ UI[d.id]={el,tab:b,ex,clk:el.querySelector('.clock'),bs:el.querySelector('.b-start'),bf:el.querySelector('.b-fin'),pg:el.querySelector('.prog i'),sum:el.querySelector('.sum')};
+ UI[d.id].bs.onclick=()=>startDay(d.id);UI[d.id].bf.onclick=()=>finDay(d.id);
+ upd(d.id);ui(d.id);});
+
+function show(id){cur=id;DAYS.forEach(d=>{UI[d.id].el.classList.toggle('show',d.id===id);UI[d.id].tab.classList.toggle('sel',d.id===id);});try{localStorage.setItem('mwp-tab',id);}catch(e){}}
+function upd(id){let t=0,dn=0;const st=S[id];UI[id]&&UI[id].ex.forEach(({id:x,e})=>{let all=true;for(let n=0;n<e.sets;n++){t++;if(st.done[x+'#'+n])dn++;else all=false;}document.getElementById(id+'-'+x).classList.toggle('fin',all);});
+ if(!UI[id])return[0,0];UI[id].pg.style.width=(t?dn/t*100:0)+'%';return[dn,t];}
+function ui(id){const st=S[id],u=UI[id],run=st.start&&!st.end;u.bs.textContent=run?'● Running':(st.end?'↺ Again':'▶ Start');u.bs.disabled=run;u.bf.disabled=!run;
+ if(st.end)u.clk.textContent=fmt((st.end-st.start)/1000);}
+function startDay(id){const st=S[id];if(st.start&&!st.end)return;if(st.end){st.done={};UI[id].el.querySelectorAll('.set').forEach(b=>b.classList.remove('done'));UI[id].sum.style.display='none';}
+ st.start=Date.now();st.end=null;save();upd(id);ui(id);}
+function finDay(id){const st=S[id];if(!st.start)return;st.end=Date.now();save();stopRest();ui(id);const[dn,t]=upd(id);
+ const s=UI[id].sum;s.style.display='block';s.innerHTML=`<h3 style="margin:0 0 6px">✅ Done</h3><div>Time: <b>${fmt((st.end-st.start)/1000)}</b></div><div>Sets: <b>${dn} / ${t}</b></div><div class="no">Now: sauna → water → protein + a real meal.</div>`;s.scrollIntoView({behavior:'smooth'});}
+setInterval(()=>{DAYS.forEach(d=>{const st=S[d.id];if(st.start&&!st.end)UI[d.id].clk.textContent=fmt((Date.now()-st.start)/1000);});},500);
+
+/* ---------- interval timers (VO2 / Zone 2) ---------- */
+function beep(n=2,f=880){try{audio();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.25;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.2);}}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
+function buildTimer(d,s,si){const c=document.createElement('div');c.className='card tm';
+ const vo2=s.timer==='vo2';const T={vo2,n:vo2?3:(s.min||45),plan:[],i:0,left:0,run:false,int:null,last:0};
+ c.innerHTML=`${s.note?`<div class="no">${s.note}</div>`:''}<div class="opts"><span class="sub">${vo2?'Rounds:':'Zone 2 minutes:'}</span>${(vo2?[2,3,4]:[30,45,60,75,90]).map(v=>`<button data-v="${v}" class="${v===T.n?'sel':''}">${v}</button>`).join('')}</div>
+  <div class="ph"></div><div class="big"></div><div class="sub hr" style="text-align:center"></div>
+  <div class="row" style="justify-content:center;margin-top:8px"><button class="b-start go">▶ Start</button><button class="b-blue nx">Next ⏭</button></div>
+  <div class="tl"></div><div class="sub">${vo2?'Tap a block to jump. 4 min HARD (165+) / 4 min easy. Seat high, knee almost straight at the bottom.':'Heart rate creeps up after 30–40 min — lower the resistance, don\'t stop. Talk test beats the watch.'}</div>`;
+ const q=s=>c.querySelector(s);
+ function mkPlan(){T.plan=[['warm',vo2?600:300]];if(vo2){for(let r=0;r<T.n;r++){T.plan.push(['hard',240]);if(r<T.n-1)T.plan.push(['easy',240]);}}else T.plan.push(['z2',T.n*60]);T.plan.push(['cool',300]);
+  const tl=q('.tl');tl.innerHTML='';let h=0;const tot=T.plan.reduce((a,b)=>a+b[1],0);
+  T.plan.forEach(([k,sec],i)=>{const x=document.createElement('div');x.style.flex=sec/tot;x.style.background=COL[k];x.style.height=(k==='hard'?100:k==='z2'?70:40)+'%';
+   x.textContent=k==='hard'?(++h):k==='z2'?T.n+' min':k==='warm'?'warm':k==='cool'?'cool':'';x.onclick=()=>jump(i);tl.appendChild(x);});jump(0,1);}
+ function view(){const k=T.plan[T.i][0];let ph=TXT[k][0];if(k==='hard'){let n=0;for(let i=0;i<=T.i;i++)if(T.plan[i][0]==='hard')n++;ph='HARD · round '+n+' of '+T.n;}
+  q('.ph').textContent=ph;q('.ph').style.color=k==='hard'?'var(--red)':k==='z2'?'var(--z2)':'var(--ink)';q('.hr').textContent=TXT[k][1];q('.big').textContent=fmt(T.left).replace(/^0/,'');
+  [...q('.tl').children].forEach((x,i)=>x.classList.toggle('on',i===T.i));}
+ function jump(i,quiet){if(i>=T.plan.length){stop();q('.ph').textContent='✅ Cardio done';q('.big').textContent='0:00';beep(4,1100);return;}
+  T.i=i;T.left=T.plan[i][1];if(!quiet)beep(T.plan[i][0]==='hard'?3:2,T.plan[i][0]==='hard'?1100:660);view();}
+ function stop(){T.run=false;clearInterval(T.int);q('.go').textContent='▶ Start';}
+ q('.go').onclick=()=>{if(T.run){stop();return;}if(activeT&&activeT!==stop)activeT();activeT=stop;audio();if(!S[d.id].start||S[d.id].end)startDay(d.id);
+  T.run=true;T.last=Date.now();q('.go').textContent='⏸ Pause';T.int=setInterval(()=>{const now=Date.now();T.left-=(now-T.last)/1000;T.last=now;if(T.left<=0)jump(T.i+1);else view();},250);};
+ q('.nx').onclick=()=>jump(T.i+1);
+ c.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.opts button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');T.n=+b.dataset.v;stop();mkPlan();});
+ mkPlan();return c;}
+
+/* ---------- rest / hold bar ---------- */
+let rEnd=0,rInt=null,mode='rest',after=0;const rb=document.getElementById('rb'),rt=document.getElementById('rt'),rl=document.getElementById('rl');
+let seq=[];function pulse([n,on,off],r){seq=[];for(let i=0;i<n;i++){seq.push(['PUSH '+(i+1)+'/'+n,on,1]);if(i<n-1)seq.push(['relax',off,0]);}after=r;nextSeq();}
+function nextSeq(){const x=seq.shift();if(!x){if(after)rest(after);else stopRest();return;}mode='seq';rl.textContent=x[0];rb.classList.toggle('hold',!!x[2]);beep(x[2]?2:1,x[2]?990:520);go(x[1]);}
+function hold(sec,r){mode='hold';after=r;rb.classList.add('hold');rl.textContent='HOLD';go(sec);beep(2,660);}
+function rest(sec){mode='rest';rb.classList.remove('hold');rl.textContent='Rest';go(sec);}
+function go(sec){audio();rEnd=Date.now()+sec*1000;rb.style.display='flex';clearInterval(rInt);tick();rInt=setInterval(tick,250);}
+function tick(){const l=(rEnd-Date.now())/1000;if(l<=0){if(mode==='seq'){nextSeq();return;}beep(3,1100);if(mode==='hold'&&after){rest(after);return;}stopRest();return;}rt.textContent=fmt(l).replace(/^0/,'');}
+function stopRest(){clearInterval(rInt);rb.style.display='none';}
+document.getElementById('rp').onclick=()=>{rEnd+=30000;tick();};
+document.getElementById('rs').onclick=()=>{if(mode==='seq'){nextSeq();return;}if(mode==='hold'&&after){rest(after);return;}stopRest();};
+document.getElementById('resetWeek').onclick=()=>{if(!confirm('Clear all ticks for this week?'))return;DAYS.forEach(d=>{S[d.id]={start:null,end:null,done:{}};UI[d.id].el.querySelectorAll('.set').forEach(b=>b.classList.remove('done'));UI[d.id].sum.style.display='none';UI[d.id].clk.textContent='00:00';upd(d.id);ui(d.id);});save();};
+
+/* ---------- start ---------- */
+let first='mon';try{first=localStorage.getItem('mwp-tab')||first;}catch(e){}
+const td=DAYS.find(d=>d.dow===todayDow)||(todayDow===0||todayDow===6?DAYS[3]:null);if(td)first=td.id;
+show(first);
+const T0=performance.now();
+(function loop(t){figs.forEach(F=>{if(!F.svg.isConnected||!F.svg.closest('.day.show'))return;const u=((t-T0)%F.P)/F.P;if(F.st){let k=u<.1?0:u<.3?(u-.1)/.2:u<.75?1:1-(u-.75)/.25;F.f(k*k*(3-2*k),u>=.3&&u<.75);return;}let k=u<.15?0:u<.5?(u-.15)/.35:u<.65?1:1-(u-.65)/.35;F.f(k*k*(3-2*k),false);});requestAnimationFrame(loop);})(T0);
+</script>
+</body>
+</html>
