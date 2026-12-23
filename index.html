@@ -359,9 +359,7 @@ document.getElementById('rs').onclick=()=>{if(mode==='seq'){nextSeq();return;}if
 document.getElementById('resetWeek').onclick=()=>{if(!confirm('Clear all ticks for this week?'))return;DAYS.forEach(d=>{S[d.id]={start:null,end:null,done:{}};UI[d.id].el.querySelectorAll('.set').forEach(b=>b.classList.remove('done'));UI[d.id].sum.style.display='none';UI[d.id].clk.textContent='00:00';upd(d.id);ui(d.id);});save();};
 
 /* ---------- start ---------- */
-let first='mon';try{first=localStorage.getItem('mwp-tab')||first;}catch(e){}
-const td=DAYS.find(d=>d.dow===todayDow)||(todayDow===0||todayDow===6?DAYS[3]:null);if(td)first=td.id;
-show(first);
+show('mon');
 const T0=performance.now();
 (function loop(t){figs.forEach(F=>{if(!F.svg.isConnected||!F.svg.closest('.day.show'))return;const u=((t-T0)%F.P)/F.P;if(F.st){let k=u<.1?0:u<.3?(u-.1)/.2:u<.75?1:1-(u-.75)/.25;F.f(k*k*(3-2*k),u>=.3&&u<.75);return;}let k=u<.15?0:u<.5?(u-.15)/.35:u<.65?1:1-(u-.65)/.35;F.f(k*k*(3-2*k),false);});requestAnimationFrame(loop);})(T0);
 </script>
