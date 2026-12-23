@@ -59,12 +59,13 @@ button:disabled{opacity:.4}
 <div class="sub">3 gym days · strength, cardio, tendons, stability · back-, neck- and knee-safe · <span id="wk"></span></div>
 <div class="card" style="padding:8px 12px">
  <table style="width:100%;border-collapse:collapse;font-size:13px">
- <tr><th style="text-align:left">Day</th><th style="text-align:left">🦴 Tendons</th><th style="text-align:left">💪 Muscle</th><th style="text-align:left">❤️ Cardio</th></tr>
- <tr><td><b>1</b> Mon</td><td>shoulders, grip, wrists</td><td>Upper A heavy</td><td><b style="color:var(--red)">VO2 4×4</b></td></tr>
- <tr><td><b>2</b> Wed</td><td><b>HEAVY</b> knee + Achilles holds</td><td>Legs</td><td><b style="color:var(--z2)">Zone 2</b></td></tr>
- <tr><td><b>3</b> Fri</td><td><b>HEAVY</b> knee + Achilles holds, grip</td><td>Upper B</td><td>— (core + carries)</td></tr>
- <tr><td>Wknd</td><td colspan="2">optional</td><td><b style="color:var(--z2)">Long Zone 2</b></td></tr>
- </table></div>
+ <tr><th style="text-align:left">Day</th><th style="text-align:left">💪 Muscle</th><th style="text-align:left">❤️ Cardio</th></tr>
+ <tr><td><b>1</b> Mon</td><td>Upper A heavy</td><td><b style="color:var(--red)">VO2 4×4</b></td></tr>
+ <tr><td><b>2</b> Wed</td><td>Legs</td><td><b style="color:var(--z2)">Zone 2</b></td></tr>
+ <tr><td><b>3</b> Fri</td><td>Upper B</td><td>— (core + carries)</td></tr>
+ <tr><td>Wknd</td><td>optional</td><td><b style="color:var(--z2)">Long Zone 2</b></td></tr>
+ </table>
+ <div class="no" style="margin-top:6px">🦴 <b>Tendons:</b> done at your desk, 9–10 am — not in the gym.</div></div>
 <div class="tabs" id="tabs"></div>
 <div id="days"></div>
 
@@ -73,7 +74,7 @@ button:disabled{opacity:.4}
  <div class="no">🔙 <b>Lower back:</b> no deadlifts, squats, bent-over rows, sit-ups or Russian twists. Brace your belly lightly. Pick up weights with a straight back, close to the body.</div>
  <div class="no">🦒 <b>Neck:</b> no heavy overhead press, no shrugs, never pull down behind the neck. Shoulders down on carries and hangs.</div>
  <div class="no">🦵 <b>Knees:</b> no running, jumping, lunges or deep squats. Bike and uphill walking are fine. Pain max 3/10, gone by next morning.</div>
- <div class="no">🦴 <b>Tendons (research):</b> heavy load builds tendons; light holds don't. Heavy holds 3 s on / 3 s off at ~90% effort, or heavy-slow reps 3 s / 3 s. 2–3 sessions per week; most gain in the first 8–12 weeks. Optional: 15 g gelatin + vitamin C 1 h before (small study, doubled collagen markers).</div>
+ <div class="no">🦴 <b>Tendons:</b> at your desk 9–10 am every work day. Gym days = warm-up, muscle, cardio only.</div>
  <div class="no">🔥 <b>Heavy</b> = last 1–2 reps hard, form clean. Every 2 weeks add a little weight or a few seconds.</div>
  <div class="no">😴 Finish hard intervals at least 3 h before bed. Bad recovery day → swap VO2 for easy Zone 2.</div>
  <div class="no">🧖 Sauna after: short after hard days. Drink water.</div>
@@ -191,22 +192,19 @@ const L={
 
 /* ---------- the 3 days ---------- */
 const DAYS=[
- {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · Upper A (muscle) + VO2 max + Farmer carry',time:'~85 min',sec:[
-  {t:'🔥 Warm-up',ka:'გახურება',x:['bike','catcamel','pullapart','balance']},
-  {t:'🦴 Tendons · shoulders, grip, wrists',ka:'მყესები',note:'TENDON SCIENCE: tendons grow from HEAVY load, not light. Two proven ways: (1) heavy-slow reps — 3 s up, 3 s down; (2) heavy holds — 3 s hard push at ~90% effort, 3 s relax. Light holds only warm you up.',x:['hang','extrot','wrist']},
-  {t:'💪 Muscle · Upper A (heavy)',ka:'ზედა სხეული A',note:'Tendon bonus: on the LAST set of each lift go 3 s down, 3 s up.',x:['chestpress','pulldown','cablerow','facepull','curl','pushdown']},
+ {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · Upper A (muscle) + VO2 max + Farmer carry',time:'~70 min',sec:[
+  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel','pullapart']},
+  {t:'💪 Muscle · Upper A (heavy)',ka:'ზედა სხეული A',x:['chestpress','pulldown','cablerow','facepull','curl','pushdown']},
   {t:'❤️ VO2 max 4×4 bike',ka:'ინტერვალები',timer:'vo2'},
   {t:'🏋️ Carry',ka:'ტარება',x:['farmer']}]},
- {id:'wed',dow:3,name:'Day 2',ka:'Wed · ოთხშაბათი',title:'Day 2 · Legs (muscle) + Core + Zone 2',time:'~95 min',sec:[
-  {t:'🔥 Warm-up',ka:'გახურება',x:['bike','catcamel','tke','wallsit']},
-  {t:'🦴 Tendons · knees, Achilles (HEAVY holds)',ka:'მყესები',note:'TENDON SCIENCE: tendons grow from HEAVY load, not light. Two proven ways: (1) heavy-slow reps — 3 s up, 3 s down; (2) heavy holds — 3 s hard push at ~90% effort, 3 s relax. Light holds only warm you up. Alternate the two exercises: one rests while you do the other. 2 min between sets of the same exercise.',x:['isolp','isocalf']},
-  {t:'💪 Muscle · Legs (knee & back safe)',ka:'ფეხები',note:'Tendon bonus: leg press and calf raise are heavy-slow (3 s / 3 s).',x:['legpress','calf','bridge','legcurl','abduct']},
+ {id:'wed',dow:3,name:'Day 2',ka:'Wed · ოთხშაბათი',title:'Day 2 · Legs (muscle) + Core + Zone 2',time:'~85 min',sec:[
+  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel']},
+  {t:'💪 Muscle · Legs (knee & back safe)',ka:'ფეხები',x:['legpress','calf','bridge','legcurl','abduct']},
   {t:'🧱 Core (McGill)',ka:'კორი',x:['birddog','sideplank','deadbug','mcgill']},
   {t:'💚 Zone 2 bike',ka:'ზონა 2',timer:'z2',min:45}]},
- {id:'fri',dow:5,name:'Day 3',ka:'Fri · პარასკევი',title:'Day 3 · Upper B (muscle) + Core + Stability · no cardio',time:'~80 min',sec:[
-  {t:'🔥 Warm-up',ka:'გახურება',x:['bike','catcamel','pullapart']},
-  {t:'🦴 Tendons · knees, Achilles, grip (HEAVY holds)',ka:'მყესები',note:'TENDON SCIENCE: tendons grow from HEAVY load, not light. Two proven ways: (1) heavy-slow reps — 3 s up, 3 s down; (2) heavy holds — 3 s hard push at ~90% effort, 3 s relax. Light holds only warm you up. Second knee + Achilles session of the week — research: 2–3 per week works best.',x:['isolp','isocalf','hang']},
-  {t:'💪 Muscle · Upper B',ka:'ზედა სხეული B',note:'Tendon bonus: on the LAST set of each lift go 3 s down, 3 s up.',x:['incline','closepull','supportrow','pushup','lateral','hammer']},
+ {id:'fri',dow:5,name:'Day 3',ka:'Fri · პარასკევი',title:'Day 3 · Upper B (muscle) + Core + Stability · no cardio',time:'~65 min',sec:[
+  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel','pullapart']},
+  {t:'💪 Muscle · Upper B',ka:'ზედა სხეული B',x:['incline','closepull','supportrow','pushup','lateral','hammer']},
   {t:'🧱 Core + stability',ka:'სტაბილურობა',x:['sideplank','pallof','suitcase']}]},
  {id:'wkd',dow:6,name:'Weekend',ka:'Sat/Sun · optional',title:'Long Zone 2 (optional but important)',time:'60–90 min',sec:[
   {t:'💚 Long Zone 2',ka:'გრძელი ზონა 2',timer:'z2',min:60,note:'Bike or uphill walk (incline treadmill or hills). A snowboard day is a bonus — then skip this.'}]}
