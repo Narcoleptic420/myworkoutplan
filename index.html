@@ -60,7 +60,7 @@ button:disabled{opacity:.4}
 <div class="card" style="padding:8px 12px">
  <table style="width:100%;border-collapse:collapse;font-size:13px">
  <tr><th style="text-align:left">Day</th><th style="text-align:left">💪 Muscle</th><th style="text-align:left">❤️ Cardio</th></tr>
- <tr><td><b>1</b> Mon</td><td>Upper A heavy</td><td><b style="color:var(--red)">VO2 4×4</b></td></tr>
+ <tr><td><b>1</b> Mon</td><td>Upper A heavy</td><td><b style="color:var(--red)">VO2 first, 7 pm</b></td></tr>
  <tr><td><b>2</b> Wed</td><td>Legs</td><td><b style="color:var(--z2)">Zone 2</b></td></tr>
  <tr><td><b>3</b> Fri</td><td>Upper B</td><td>— (core + carries)</td></tr>
  <tr><td>Wknd</td><td>optional</td><td><b style="color:var(--z2)">Long Zone 2</b></td></tr>
@@ -192,11 +192,12 @@ const L={
 
 /* ---------- the 3 days ---------- */
 const DAYS=[
- {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · Upper A (muscle) + VO2 max + Farmer carry',time:'~70 min',sec:[
-  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel','pullapart']},
-  {t:'💪 Muscle · Upper A (heavy)',ka:'ზედა სხეული A',x:['chestpress','pulldown','cablerow','facepull','curl','pushdown']},
-  {t:'❤️ VO2 max 4×4 bike',ka:'ინტერვალები',timer:'vo2'},
-  {t:'🏋️ Carry',ka:'ტარება',x:['farmer']}]},
+ {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · 7 pm: VO2 max → Upper A → Sauna',time:'~80 min',sec:[
+  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['catcamel','pullapart']},
+  {t:'❤️ 1. VO2 max bike · START AT 7 PM',ka:'ინტერვალები',timer:'vo2',note:'Start at 7 pm so it is done by ~7:30. 5 min easy → 2–3 hard rounds (4 min hard, 4 min easy) → 5 min cool-down. Done early = better sleep.'},
+  {t:'💪 2. Upper A (heavy)',ka:'ზედა სხეული A',x:['chestpress','pulldown','cablerow','facepull','curl','pushdown']},
+  {t:'🏋️ 3. Carry',ka:'ტარება',x:['farmer']},
+  {t:'🧖 4. Sauna',ka:'საუნა',note:'Short tonight: 10–15 min after the hard intervals. Drink water. Then protein + a real meal.',x:[]}]},
  {id:'wed',dow:3,name:'Day 2',ka:'Wed · ოთხშაბათი',title:'Day 2 · Legs (muscle) + Core + Zone 2',time:'~85 min',sec:[
   {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel']},
   {t:'💪 Muscle · Legs (knee & back safe)',ka:'ფეხები',x:['legpress','calf','bridge','legcurl','abduct']},
@@ -322,13 +323,13 @@ setInterval(()=>{DAYS.forEach(d=>{const st=S[d.id];if(st.start&&!st.end)UI[d.id]
 /* ---------- interval timers (VO2 / Zone 2) ---------- */
 function beep(n=2,f=880){try{audio();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.25;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.2);}}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
 function buildTimer(d,s,si){const c=document.createElement('div');c.className='card tm';
- const vo2=s.timer==='vo2';const T={vo2,n:vo2?3:(s.min||45),plan:[],i:0,left:0,run:false,int:null,last:0};
- c.innerHTML=`${s.note?`<div class="no">${s.note}</div>`:''}<div class="opts"><span class="sub">${vo2?'Rounds:':'Zone 2 minutes:'}</span>${(vo2?[2,3,4]:[30,45,60,75,90]).map(v=>`<button data-v="${v}" class="${v===T.n?'sel':''}">${v}</button>`).join('')}</div>
+ const vo2=s.timer==='vo2';const T={vo2,n:vo2?2:(s.min||45),plan:[],i:0,left:0,run:false,int:null,last:0};
+ c.innerHTML=`${s.note?`<div class="no">${s.note}</div>`:''}<div class="opts"><span class="sub">${vo2?'Rounds:':'Zone 2 minutes:'}</span>${(vo2?[2,3]:[30,45,60,75,90]).map(v=>`<button data-v="${v}" class="${v===T.n?'sel':''}">${v}</button>`).join('')}</div>
   <div class="ph"></div><div class="big"></div><div class="sub hr" style="text-align:center"></div>
   <div class="row" style="justify-content:center;margin-top:8px"><button class="b-start go">▶ Start</button><button class="b-blue nx">Next ⏭</button></div>
   <div class="tl"></div><div class="sub">${vo2?'Tap a block to jump. 4 min HARD (165+) / 4 min easy. Seat high, knee almost straight at the bottom.':'Heart rate creeps up after 30–40 min — lower the resistance, don\'t stop. Talk test beats the watch.'}</div>`;
  const q=s=>c.querySelector(s);
- function mkPlan(){T.plan=[['warm',vo2?600:300]];if(vo2){for(let r=0;r<T.n;r++){T.plan.push(['hard',240]);if(r<T.n-1)T.plan.push(['easy',240]);}}else T.plan.push(['z2',T.n*60]);T.plan.push(['cool',300]);
+ function mkPlan(){T.plan=[['warm',300]];if(vo2){for(let r=0;r<T.n;r++){T.plan.push(['hard',240]);if(r<T.n-1)T.plan.push(['easy',240]);}}else T.plan.push(['z2',T.n*60]);T.plan.push(['cool',300]);
   const tl=q('.tl');tl.innerHTML='';let h=0;const tot=T.plan.reduce((a,b)=>a+b[1],0);
   T.plan.forEach(([k,sec],i)=>{const x=document.createElement('div');x.style.flex=sec/tot;x.style.background=COL[k];x.style.height=(k==='hard'?100:k==='z2'?70:40)+'%';
    x.textContent=k==='hard'?(++h):k==='z2'?T.n+' min':k==='warm'?'warm':k==='cool'?'cool':'';x.onclick=()=>jump(i);tl.appendChild(x);});jump(0,1);}
