@@ -59,13 +59,13 @@ button:disabled{opacity:.4}
 <div class="sub">3 gym days · strength, cardio, tendons, stability · back-, neck- and knee-safe · <span id="wk"></span></div>
 <div class="card" style="padding:8px 12px">
  <table style="width:100%;border-collapse:collapse;font-size:13px">
- <tr><th style="text-align:left">Day</th><th style="text-align:left">💪 Muscle</th><th style="text-align:left">❤️ Cardio</th></tr>
- <tr><td><b>1</b> Mon</td><td>Upper A heavy</td><td><b style="color:var(--red)">VO2 first, 7 pm</b></td></tr>
- <tr><td><b>2</b> Wed</td><td>Legs</td><td><b style="color:var(--z2)">Zone 2</b></td></tr>
- <tr><td><b>3</b> Fri</td><td>Upper B</td><td>— (core + carries)</td></tr>
- <tr><td>Wknd</td><td>optional</td><td><b style="color:var(--z2)">Long Zone 2</b></td></tr>
+ <tr><th style="text-align:left">Day</th><th style="text-align:left">💪 Big</th><th style="text-align:left">Small</th><th style="text-align:left">🍫</th><th style="text-align:left">❤️</th></tr>
+ <tr><td><b>1</b></td><td>Chest + Back</td><td>Arms</td><td>Abs</td><td><b style="color:var(--red)">VO2 first</b></td></tr>
+ <tr><td><b>2</b></td><td>Legs</td><td>Shoulders, calves</td><td>Abs</td><td><b style="color:var(--z2)">Zone 2 after</b></td></tr>
+ <tr><td><b>3</b></td><td>Back + Chest + Legs</td><td>Arms, grip</td><td>Abs</td><td>—</td></tr>
  </table>
- <div class="no" style="margin-top:6px">🦴 <b>Tendons:</b> done at your desk, 9–10 am — not in the gym.</div></div>
+ <div class="no" style="margin-top:6px">🍫 <b>6–8 pack:</b> abs every day build the muscle; to SEE them, belly fat must go down (food + steps). No sit-ups — back-safe abs only.</div>
+ <div class="no">🦴 <b>Tendons:</b> done at your desk, 9–10 am — not in the gym.</div></div>
 <div class="tabs" id="tabs"></div>
 <div id="days"></div>
 
@@ -192,21 +192,29 @@ const L={
 
 /* ---------- the 3 days ---------- */
 const DAYS=[
- {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · 7 pm: VO2 max → Upper A → Sauna',time:'~80 min',sec:[
-  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['catcamel','pullapart']},
-  {t:'❤️ 1. VO2 max bike · START AT 7 PM',ka:'ინტერვალები',timer:'vo2',note:'Start at 7 pm so it is done by ~7:30. 5 min easy → 2–3 hard rounds (4 min hard, 4 min easy) → 5 min cool-down. Done early = better sleep.'},
-  {t:'💪 2. Upper A (heavy)',ka:'ზედა სხეული A',x:['chestpress','pulldown','cablerow','facepull','curl','pushdown']},
-  {t:'🏋️ 3. Carry',ka:'ტარება',x:['farmer']},
-  {t:'🧖 4. Sauna',ka:'საუნა',note:'Short tonight: 10–15 min after the hard intervals. Drink water. Then protein + a real meal.',x:[]}]},
- {id:'wed',dow:3,name:'Day 2',ka:'Wed · ოთხშაბათი',title:'Day 2 · Legs (muscle) + Core + Zone 2',time:'~85 min',sec:[
-  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel']},
-  {t:'💪 Muscle · Legs (knee & back safe)',ka:'ფეხები',x:['legpress','calf','bridge','legcurl','abduct']},
-  {t:'🧱 Core (McGill)',ka:'კორი',x:['birddog','sideplank','deadbug','mcgill']},
-  {t:'💚 Zone 2 bike',ka:'ზონა 2',timer:'z2',min:45}]},
- {id:'fri',dow:5,name:'Day 3',ka:'Fri · პარასკევი',title:'Day 3 · Upper B (muscle) + Core + Stability · no cardio',time:'~65 min',sec:[
-  {t:'🔥 Warm-up · back stretches',ka:'გახურება',x:['bike','catcamel','pullapart']},
-  {t:'💪 Muscle · Upper B',ka:'ზედა სხეული B',x:['incline','closepull','supportrow','pushup','lateral','hammer']},
-  {t:'🧱 Core + stability',ka:'სტაბილურობა',x:['sideplank','pallof','suitcase']}]},
+ {id:'mon',dow:1,name:'Day 1',ka:'Mon · ორშაბათი',title:'Day 1 · VO2 first → Chest + Back → Arms → Abs',time:'~70 min',sec:[
+  {t:'🔥 Your warm-up · 5–10 min',ka:'გახურება',note:'Your usual warm-up (bike + your back movements). Then on every exercise: first set light or no weight, then add weight.',x:[]},
+  {t:'❤️ VO2 max bike · start ~7 pm',ka:'ინტერვალები',timer:'vo2',note:'First, while fresh. 5 min easy → 2–3 hard rounds (4 min hard, 4 min easy) → 5 min cool-down. Done by ~7:30 = better sleep. Bike tires the legs, not chest and back.'},
+  {t:'💪 Superset A · Chest + Back',ka:'მკერდი + ზურგი',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['chestpress*3','pulldown*3']},
+  {t:'💪 Superset B · Chest + Back',ka:'მკერდი + ზურგი',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['incline*3','supportrow*3']},
+  {t:'💪 Superset C · Biceps + Triceps',ka:'ხელები',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['curl*3','pushdown*3']},
+  {t:'🍫 Abs',ka:'მუცელი',x:['deadbug*3','sideplank*2']},
+  {t:'🧖 Sauna',ka:'საუნა',note:'Short after VO2 day: 10–15 min. Water, then protein + a real meal.',x:[]}]},
+ {id:'wed',dow:3,name:'Day 2',ka:'Wed · ოთხშაბათი',title:'Day 2 · Legs + Shoulders → Abs → Zone 2',time:'~75 min',sec:[
+  {t:'🔥 Your warm-up · 5–10 min',ka:'გახურება',note:'Your usual warm-up (bike + your back movements). Then on every exercise: first set light or no weight, then add weight.',x:[]},
+  {t:'🦵 Legs (knee & back safe)',ka:'ფეხები',x:['legpress*4','bridge*3']},
+  {t:'💪 Superset A · Hamstrings + Shoulders',ka:'ფეხი + მხარი',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['legcurl*3','lateral*3']},
+  {t:'💪 Superset B · Hips + Rear shoulders',ka:'თეძო + მხარი',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['abduct*2','facepull*2']},
+  {t:'🦵 Calves',ka:'წვივი',x:['calf*3']},
+  {t:'🍫 Abs',ka:'მუცელი',x:['mcgill*3','pallof*2']},
+  {t:'💚 Zone 2 bike · after weights',ka:'ზონა 2',timer:'z2',min:25,note:'Weights first, then easy bike 140–145 bpm. Legs are tired, so go by heart rate, not watts.'}]},
+ {id:'fri',dow:5,name:'Day 3',ka:'Fri · პარასკევი',title:'Day 3 · Full body (2nd hit) → Arms → Abs · no cardio',time:'~60 min',sec:[
+  {t:'🔥 Your warm-up · 5–10 min',ka:'გახურება',note:'Your usual warm-up (bike + your back movements). Then on every exercise: first set light or no weight, then add weight.',x:[]},
+  {t:'💪 Superset A · Back + Chest',ka:'ზურგი + მკერდი',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['closepull*3','pushup*3']},
+  {t:'🦵 Legs (2nd hit of the week)',ka:'ფეხები',x:['legpress*3']},
+  {t:'💪 Superset B · Biceps + Triceps',ka:'ხელები',ss:1,note:'Superset: 1 set of the first, then straight to the second, THEN rest. Repeat.',x:['hammer*3','pushdown*3']},
+  {t:'🏋️ Carry',ka:'ტარება',x:['farmer*3']},
+  {t:'🍫 Abs',ka:'მუცელი',x:['sideplank*2','deadbug*3']}]},
  {id:'wkd',dow:6,name:'Weekend',ka:'Sat/Sun · optional',title:'Long Zone 2 (optional but important)',time:'60–90 min',sec:[
   {t:'💚 Long Zone 2',ka:'გრძელი ზონა 2',timer:'z2',min:60,note:'Bike or uphill walk (incline treadmill or hills). A snowboard day is a bonus — then skip this.'}]}
 ];
@@ -293,17 +301,17 @@ DAYS.forEach(d=>{
  d.sec.forEach((s,si)=>{const h=document.createElement('h2');h.className='sec';h.innerHTML=s.t+' <span class="ka">'+s.ka+'</span>';secs.appendChild(h);
   if(s.timer){secs.appendChild(buildTimer(d,s,si));return;}
   if(s.note){const nn=document.createElement('div');nn.className='card no';nn.style.background='rgba(155,89,182,.08)';nn.textContent='🐢 '+s.note;secs.appendChild(nn);}
-  s.x.forEach((key,xi)=>{const e=L[key];const id=si+'-'+key;ex.push({id,e});
+  s.x.forEach((raw,xi)=>{const [key,ov]=raw.split('*');const e=ov?Object.assign({},L[key],{sets:+ov}):L[key];const id=si+'-'+key;ex.push({id,e});
    const c=document.createElement('div');c.className='card ex';c.id=d.id+'-'+id;
    c.innerHTML=`<svg viewBox="0 0 128 146"></svg><div><h3>${e.name}</h3><div class="sub">${e.ka}</div>
-    <div class="meta"><span class="tag">${e.sets} × ${e.reps}</span>${e.rest?`<span class="tag">rest ${e.rest>=120?(e.rest/60)+' min':e.rest+' s'}</span>`:''}</div>
+    <div class="meta"><span class="tag">${e.sets} × ${e.reps}</span>${(s.ss&&xi<s.x.length-1)?'<span class="tag">no rest → next</span>':(e.rest?`<span class="tag">rest ${e.rest>=120?(e.rest/60)+' min':e.rest+' s'}</span>`:'')}</div>
     <div class="tip">${e.tip}</div><div class="sets"></div></div>`;
    secs.appendChild(c);buildFig(c.querySelector('svg'),e);
    const box=c.querySelector('.sets');
    for(let n=0;n<e.sets;n++){const sb=document.createElement('button');sb.className='set';sb.textContent=n+1;const k=id+'#'+n;
     if(S[d.id].done[k])sb.classList.add('done');
     sb.onclick=()=>{if(!S[d.id].start||S[d.id].end)startDay(d.id);S[d.id].done[k]=!S[d.id].done[k];sb.classList.toggle('done',!!S[d.id].done[k]);save();upd(d.id);
-     if(S[d.id].done[k]){if(e.pulse)pulse(e.pulse,e.rest);else if(e.hold)hold(e.hold,e.rest);else if(e.rest)rest(e.rest);}};
+     if(S[d.id].done[k]){if(s.ss&&xi<s.x.length-1)return;if(e.pulse)pulse(e.pulse,e.rest);else if(e.hold)hold(e.hold,e.rest);else if(e.rest)rest(e.rest);}};
     box.appendChild(sb);}});});
  UI[d.id]={el,tab:b,ex,clk:el.querySelector('.clock'),bs:el.querySelector('.b-start'),bf:el.querySelector('.b-fin'),pg:el.querySelector('.prog i'),sum:el.querySelector('.sum')};
  UI[d.id].bs.onclick=()=>startDay(d.id);UI[d.id].bf.onclick=()=>finDay(d.id);
@@ -324,7 +332,7 @@ setInterval(()=>{DAYS.forEach(d=>{const st=S[d.id];if(st.start&&!st.end)UI[d.id]
 function beep(n=2,f=880){try{audio();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*.25;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.2);}}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}}
 function buildTimer(d,s,si){const c=document.createElement('div');c.className='card tm';
  const vo2=s.timer==='vo2';const T={vo2,n:vo2?2:(s.min||45),plan:[],i:0,left:0,run:false,int:null,last:0};
- c.innerHTML=`${s.note?`<div class="no">${s.note}</div>`:''}<div class="opts"><span class="sub">${vo2?'Rounds:':'Zone 2 minutes:'}</span>${(vo2?[2,3]:[30,45,60,75,90]).map(v=>`<button data-v="${v}" class="${v===T.n?'sel':''}">${v}</button>`).join('')}</div>
+ c.innerHTML=`${s.note?`<div class="no">${s.note}</div>`:''}<div class="opts"><span class="sub">${vo2?'Rounds:':'Zone 2 minutes:'}</span>${(vo2?[2,3]:[20,25,30,45,60,75,90]).map(v=>`<button data-v="${v}" class="${v===T.n?'sel':''}">${v}</button>`).join('')}</div>
   <div class="ph"></div><div class="big"></div><div class="sub hr" style="text-align:center"></div>
   <div class="row" style="justify-content:center;margin-top:8px"><button class="b-start go">▶ Start</button><button class="b-blue nx">Next ⏭</button></div>
   <div class="tl"></div><div class="sub">${vo2?'Tap a block to jump. 4 min HARD (165+) / 4 min easy. Seat high, knee almost straight at the bottom.':'Heart rate creeps up after 30–40 min — lower the resistance, don\'t stop. Talk test beats the watch.'}</div>`;
